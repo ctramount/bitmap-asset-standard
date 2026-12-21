@@ -1,7 +1,7 @@
-# Bitmap Asset Standard
+# Bitmap Artifact Standard
 
-**Version 1.0**  
-November 4, 2026  
+**Version 1.0.1**  
+December 2026 (non-breaking editorial update to version 1.0, November 4, 2026)  
 Feedback: GitHub issues in this repository
 
 ## Why this standard
@@ -62,7 +62,7 @@ An optional Add-ons root inscription lets the creator publish add-ons, such as a
 - [Part C. Informative](#part-c-informative)
 - [11\. Platform guidance](#11-platform-guidance)
     - [11.1 Minting and marketplace platforms](#111-minting-and-marketplace-platforms)
-    - [11.2 Example: Bitmap Place](#112-example-bitmap-place)
+    - [11.2 Example: Orange.City](#112-example-orangecity)
     - [11.3 Games and experiences](#113-games-and-experiences)
 - [12\. For app developers: supporting the standard](#12-for-app-developers-supporting-the-standard)
     - [12.1 What an app reads](#121-what-an-app-reads)
@@ -83,9 +83,9 @@ An optional Add-ons root inscription lets the creator publish add-ons, such as a
 
 ## 1. Status
 
-- **Document:** Bitmap Asset Standard: a core standard (ownership, membership, mint guidance and optional add-ons) plus optional profiles.
-- **Status:** Version 1.0, first public release, November 4, 2026. Feedback via GitHub issues in this repository. App developers can start with section 12 (For app developers: supporting the standard).
-- **Version history:** 1.0 (November 4, 2026): first public release.
+- **Document:** Bitmap Artifact Standard: a core standard (ownership, membership, mint guidance and optional add-ons) plus optional profiles.
+- **Status:** Version 1.0.1, December 2026, a non-breaking editorial update to version 1.0 (first public release, November 4, 2026). Feedback via GitHub issues in this repository. App developers can start with section 12 (For app developers: supporting the standard).
+- **Version history:** 1.0 (November 4, 2026): first public release. 1.0.1 (December 2026): non-breaking editorial update: the standard is now named the Bitmap Artifact Standard (BAS, acronym unchanged; the CBOR metadata key `assetId` is unchanged), and the example platform is now Orange.City (https://orange.city). No rule changes.
 - **Version numbers:** the master metadata `v`, profile names (for example `bitmap-3d/1`) and the `E3_LAUNCH` `version` string are independent of the version of this document.
 - **License:** CC0 1.0 (section 16, License).
 - **Based on:** the Bitmap base rules (the claim rule in section 6.2, N.bitmap: valid Bitmap claim), working mint code tested on signet and regtest, and feedback from Bitmap creators and builders.
@@ -108,7 +108,7 @@ The document has three parts. Part A, the core standard (sections 5–9), is nor
 
 ## 2. Abstract
 
-The Bitmap Asset Standard is an open way to own and mint items for the Bitmap ecosystem on Bitcoin, as inscriptions, using modern features of ord, the ordinals indexer and explorer, and no outside server. In a Bitmap-holder collection, each item belongs to a Bitmap, `N.bitmap`.
+The Bitmap Artifact Standard is an open way to own and mint items for the Bitmap ecosystem on Bitcoin, as inscriptions, using modern features of ord, the ordinals indexer and explorer, and no outside server. These Bitmap artifacts are digital artifacts in the full sense: they need no custom indexer or external API, and are resolved natively through Bitcoin and ord recursion. In a Bitmap-holder collection, each item belongs to a Bitmap, `N.bitmap`.
 
 On chain is law. A mint child is a member of a collection when it names, on chain, the collection inscription as a parent. In a Bitmap-holder collection, the only type this version defines, it must also name a valid `N.bitmap` as a parent. Naming a parent takes its holder's signature, so Bitcoin itself enforces membership. Burning the collection inscription when the mint closes is the real supply lock ([6.6 Closing, burns and open mints](#66-closing-burns-and-open-mints)).
 
@@ -137,7 +137,7 @@ This version of the standard covers Bitmap-holder collections, where a Bitmap (`
 3. Cheap mints: an empty body plus about 17–40 bytes of metadata per item.
 4. Room for creativity: an item's art file can be any content type, and interoperability between worlds comes from optional, opt-in profiles and platform guidance.
 5. Tiny collection metadata (in the master inscription, [5.3 Master metadata](#53-master-metadata)), rendering left to apps, with optional reference code that shows one way to read the data ([12.4 Reference code](#124-reference-code)).
-6. Extensible without breaking: optional versioned profiles, and new kinds of assets such as avatars arrive as add-ons; readers ignore unknown names.
+6. Extensible without breaking: optional versioned profiles, and new kinds of artifacts such as avatars arrive as add-ons; readers ignore unknown names.
 7. Open to every creator, launchpad and world. Interoperability is a goal, not a claim.
 
 ### Non-goals
@@ -185,7 +185,7 @@ Terms follow the labels in Figure 1 ([5 Inscriptions and references](#5-inscript
 | Filter | A rule on the Bitmap block height alone, built from the tests in [6.4 Eligibility](#64-eligibility) (such as a range, a remainder or a digit mask). The one grammar for picking Bitmaps: `eligible` uses it, and so does an add-on's `scope` ([6.4 Eligibility](#64-eligibility), [7.4 Add-on metadata](#74-add-on-metadata)) |
 | Stored bytes | The inscription body's length as inscribed, after any content-encoding (tag 9), per file. Size limits in this standard count stored bytes ([5.6 Preview](#56-preview), [10.3 Profile bitmap-3d/1: budgets and compression](#103-profile-bitmap-3d1-budgets-and-compression)) |
 | Inscription ID | The ord identifier `<txid>i<n>`; the only way this standard identifies an inscription, never a sat ([5.7 References: inscription IDs](#57-references-inscription-ids)) |
-| Reference code | Open, inscribed example code that shows one way to read Bitmap assets correctly. Optional and never enforced; the standard is the rules ([12.4 Reference code](#124-reference-code)) |
+| Reference code | Open, inscribed example code that shows one way to read Bitmap artifacts correctly. Optional and never enforced; the standard is the rules ([12.4 Reference code](#124-reference-code)) |
 
 ## Part A. Core standard (normative, required)
 
@@ -663,7 +663,7 @@ An add-on is a child of a set, not directly of the root. Only the set's holder c
 
 - Authority: an add-on is official only because it descends, through its set, from the Add-ons root named in the master inscription's `addonsRoot`. Files published anywhere else, including children of the art file or the master inscription, are not add-ons of the collection, whatever they declare.
 - Data, not code: creators SHOULD make add-ons data files, not code: 3D (for example GLB animation clips or models), images or textures, audio, or data such as JSON. Readers MUST never execute code from an add-on, whatever its content type. Add-on code would come from whoever holds a set, not from the platform, so running it could let a hacked or malicious set drain a user's wallet, steal their data or hijack the page.
-- No format ban: the standard does not ban any format, because a ban could not be enforced: whoever holds a set can inscribe anything under it. Platforms MAY set stricter rules in their own creator tools ([11.1 Minting and marketplace platforms](#111-minting-and-marketplace-platforms), [11.2 Example: Bitmap Place](#112-example-bitmap-place)).
+- No format ban: the standard does not ban any format, because a ban could not be enforced: whoever holds a set can inscribe anything under it. Platforms MAY set stricter rules in their own creator tools ([11.1 Minting and marketplace platforms](#111-minting-and-marketplace-platforms), [11.2 Example: Orange.City](#112-example-orangecity)).
 - Readers SHOULD apply the same size limits and fail-closed parsing to add-ons that they use for art files ([9 Security and reader considerations](#9-security-and-reader-considerations)).
 
 Examples of add-ons (informative):
@@ -837,7 +837,7 @@ Section 10 holds opt-in profiles. A collection or add-on that declares none is f
 - `profiles` holds `name/major` strings. A breaking change bumps the major (`bitmap-3d/2`); support is by exact name and major. Readers and worlds choose which profiles to support and MUST ignore unknown names.
 - Master profiles: the master metadata's `profiles` ([5.3 Master metadata](#53-master-metadata)) describes only the art file inscribed at launch, for example `["bitmap-3d/1"]` for a GLB that follows the 3D conventions. It is fixed when the master inscription is inscribed and never changes. A master inscription MUST NOT declare a profile its art file does not follow.
 - Add-on profiles: an add-on's metadata MAY include `profiles` in the same format ([7.4 Add-on metadata](#74-add-on-metadata)). Readers judge each add-on by its own `profiles`. An add-on's profiles never change what the master inscription or the minted children claim.
-- Avatars, wearables and future asset profiles live in add-ons, not in the collection core: a collection gains them by publishing add-ons that declare those profiles ([10.4 Avatar and wearable profiles](#104-avatar-and-wearable-profiles)).
+- Avatars, wearables and future artifact profiles live in add-ons, not in the collection core: a collection gains them by publishing add-ons that declare those profiles ([10.4 Avatar and wearable profiles](#104-avatar-and-wearable-profiles)).
 - A reader that supports a profile MAY report that a file doesn't follow it; that never changes membership ([6.1 Membership: on chain is law](#61-membership-on-chain-is-law)).
 - Versioning: `E3_LAUNCH.version` and the hashes of the embedded code blocks identify a master inscription's code, and `v` identifies the master metadata schema. Master inscriptions stay valid forever.
 
@@ -939,22 +939,22 @@ Platforms set their own policies and decide which art file types and profiles th
 
 **Fees and payment.** Fees, prices, payouts and payment handling are platform-level terms, outside the standard. Nothing about them goes on chain.
 
-### 11.2 Example: Bitmap Place
+### 11.2 Example: Orange.City
 
-This is how one platform, Bitmap Place, makes judgment calls on the guidance above. These are Bitmap Place's platform choices, not rules of the standard.
+This is how one platform, Orange.City (https://orange.city), makes judgment calls on the guidance above. These are Orange.City's platform choices, not rules of the standard.
 
-![Bitmap Place's choices: how a collection fits together](figures/bitmap-place-structure.png)
+![Orange.City's choices: how a collection fits together](figures/orange-city-structure.png)
 
-*Figure 2. Bitmap Place's choices: how a collection fits together. Same structure and legend as Figure 1 ([5 Inscriptions and references](#5-inscriptions-and-references)), with Bitmap Place's own labels: Bitmap Place holds the collection inscription and burns it when the mint closes; the master inscription is burned right after it confirms, while the art file and the preview are held by the creator; Bitmap Place's add-on creator tools will accept only the listed formats; and Bitmap Place's add-on creator tools are still coming.*
+*Figure 2. Orange.City's choices: how a collection fits together. Same structure and legend as Figure 1 ([5 Inscriptions and references](#5-inscriptions-and-references)), with Orange.City's own labels: Orange.City holds the collection inscription and burns it when the mint closes; the master inscription is burned right after it confirms, while the art file and the preview are held by the creator; Orange.City's add-on creator tools will accept only the listed formats; and Orange.City's add-on creator tools are still coming.*
 
-- Mints: every mint child has the two parents of a Bitmap-holder collection, its `N.bitmap` and the collection inscription. The master inscription is a child of the collection inscription and is burned right after it confirms. Bitmap Place holds the collection inscription during the mint and burns it at close.
-- Co-signing: Bitmap Place's co-signer applies the master inscription's mint guidance. For now, Bitmap Place offers one mint per Bitmap: every Bitmap Place collection sets `perBitmap` to 1, and its co-signer never signs a second mint of the same collection on the same Bitmap. Other platforms may offer more, using `perBitmap` as the standard allows. It refuses to co-sign a mint beyond `supplyCap` or `perBitmap`, on a Bitmap outside the height range or the `eligible` filter, or with the wrong delegate or metadata. This is Bitmap Place's policy when it co-signs; it never changes who is a member ([6.1 Membership: on chain is law](#61-membership-on-chain-is-law)).
+- Mints: every mint child has the two parents of a Bitmap-holder collection, its `N.bitmap` and the collection inscription. The master inscription is a child of the collection inscription and is burned right after it confirms. Orange.City holds the collection inscription during the mint and burns it at close.
+- Co-signing: Orange.City's co-signer applies the master inscription's mint guidance. For now, Orange.City offers one mint per Bitmap: every Orange.City collection sets `perBitmap` to 1, and its co-signer never signs a second mint of the same collection on the same Bitmap. Other platforms may offer more, using `perBitmap` as the standard allows. It refuses to co-sign a mint beyond `supplyCap` or `perBitmap`, on a Bitmap outside the height range or the `eligible` filter, or with the wrong delegate or metadata. This is Orange.City's policy when it co-signs; it never changes who is a member ([6.1 Membership: on chain is law](#61-membership-on-chain-is-law)).
 - Art file: the Create flow accepts an image, a 3D model or HTML (PNG, WebP, GIF, SVG, AVIF, GLB, glTF JSON or HTML). HTML is allowed for the art file but refused for add-ons, because the art file is fixed and reviewed at launch, while add-ons can arrive later from a set holder.
-- Art file and preview custody: Bitmap Place never burns the art file or the preview. The launch page says "Art file held by the creator" (and "Preview held by the creator"), whether the launch uploaded them or the creator pointed to inscriptions they already own.
-- Bitmap Place inscribes uploaded art and previews straight to the creator's wallet, so they never sit on a platform key.
-- Add-ons: the Add-ons root goes to the creator's wallet (cold storage recommended), and each set goes to a working wallet and is burned when done. Bitmap Place's add-on creator tools, when they ship, will accept GLB, glTF, PNG, WebP, JPEG, audio and JSON, and will refuse HTML, SVG with script, and JS (SVG is named because an SVG file can carry script). This is stricter than the standard, which recommends data files and bans no format ([7.3 Add-ons](#73-add-ons)).
-- Add-on scope: Bitmap Place's reader supports all three scope forms ("collection", Bitmap height lists and filters); its add-on creator tools are coming.
-- Showing add-ons: Bitmap Place's app may load add-ons as an optional, app-side layer; the art never changes. Every inscription is identified by its inscription ID, never by its sat.
+- Art file and preview custody: Orange.City never burns the art file or the preview. The launch page says "Art file held by the creator" (and "Preview held by the creator"), whether the launch uploaded them or the creator pointed to inscriptions they already own.
+- Orange.City inscribes uploaded art and previews straight to the creator's wallet, so they never sit on a platform key.
+- Add-ons: the Add-ons root goes to the creator's wallet (cold storage recommended), and each set goes to a working wallet and is burned when done. Orange.City's add-on creator tools, when they ship, will accept GLB, glTF, PNG, WebP, JPEG, audio and JSON, and will refuse HTML, SVG with script, and JS (SVG is named because an SVG file can carry script). This is stricter than the standard, which recommends data files and bans no format ([7.3 Add-ons](#73-add-ons)).
+- Add-on scope: Orange.City's reader supports all three scope forms ("collection", Bitmap height lists and filters); its add-on creator tools are coming.
+- Showing add-ons: Orange.City's app may load add-ons as an optional, app-side layer; the art never changes. Every inscription is identified by its inscription ID, never by its sat.
 
 ### 11.3 Games and experiences
 
@@ -1014,7 +1014,7 @@ A reader that supports the standard does the following. Each item restates a rul
 
 ### 12.4 Reference code
 
-Reference code is open, inscribed example code: small modules inscribed on Bitcoin that use only the `/content/` and `/r/` recursion endpoints and show one way to read Bitmap assets correctly. The standard is the rules. Reference code is an optional, reusable example of following them, so that apps that use it read the same data the same way. It is not required and not enforced. It is not software to install, a platform or a contract, and it decides nothing: what counts is the text of this standard.
+Reference code is open, inscribed example code: small modules inscribed on Bitcoin that use only the `/content/` and `/r/` recursion endpoints and show one way to read Bitmap artifacts correctly. The standard is the rules. Reference code is an optional, reusable example of following them, so that apps that use it read the same data the same way. It is not required and not enforced. It is not software to install, a platform or a contract, and it decides nothing: what counts is the text of this standard.
 
 An app can use reference code, write its own code from this standard, or mix the two. Either way, the result should match the rules in the sections cited above. Planned modules, all optional, with no renderer:
 
