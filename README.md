@@ -1,6 +1,6 @@
-# Bitmap Asset Standard
+# Bitmap Artifact Standard
 
-An open standard for minting and owning NFTs in the Bitmap ecosystem on Bitcoin, as inscriptions read through ord. It covers collection membership, burns, mint guidance, optional add-ons and optional profiles for apps and worlds.
+An open standard for minting and owning NFTs in the Bitmap ecosystem on Bitcoin, as inscriptions read through ord. It covers collection membership, burns, mint guidance, optional add-ons and optional profiles for apps and worlds. Bitmap artifacts need no custom indexer or external API: they are resolved natively through Bitcoin and ord recursion.
 
 - **Specification:** [SPEC.md](SPEC.md) (a PDF copy of version 1.0 is included in this repository)
 - **Status:** Version 1.1 (draft), a backward-compatible update to version 1.0 (November 4, 2026). See [CHANGELOG.md](CHANGELOG.md).
